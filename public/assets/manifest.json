@@ -1,0 +1,177 @@
+{
+  "game": {
+    "title": "Critical Mass",
+    "version": "1.0",
+    "author": "Steve Budrys",
+    "publisher": "Blind Squirrel Software",
+    "year": 1992
+  },
+  "window": {
+    "contentWidth": 382,
+    "contentHeight": 304,
+    "titleHeight": 20
+  },
+  "board": {
+    "rows": 6,
+    "cols": 5,
+    "cellWidth": 60,
+    "cellHeight": 60,
+    "originX": 10,
+    "originY": 2
+  },
+  "thresholds": {
+    "corner": 2,
+    "edge": 3,
+    "interior": 4
+  },
+  "values": {
+    "corner": 3,
+    "edge": 1,
+    "interior": 0
+  },
+  "ai": {
+    "win": 22222,
+    "loss": -22222,
+    "levels": [
+      {
+        "index": 0,
+        "name": "Not Too Good"
+      },
+      {
+        "index": 1,
+        "name": "Not Too Bad"
+      },
+      {
+        "index": 2,
+        "name": "Butt Kicker"
+      }
+    ]
+  },
+  "pict": {
+    "256": {
+      "file": "assets/pict/256.png",
+      "name": "human-color",
+      "width": 22,
+      "height": 22,
+      "frameLeft": 1,
+      "frameTop": 6
+    },
+    "257": {
+      "file": "assets/pict/257.png",
+      "name": "computer-color",
+      "width": 22,
+      "height": 22,
+      "frameLeft": 1,
+      "frameTop": 6
+    },
+    "258": {
+      "file": "assets/pict/258.png",
+      "name": "human-mono",
+      "width": 15,
+      "height": 21,
+      "frameLeft": 8,
+      "frameTop": 6
+    },
+    "259": {
+      "file": "assets/pict/259.png",
+      "name": "computer-mono",
+      "width": 15,
+      "height": 20,
+      "frameLeft": 12,
+      "frameTop": 0
+    }
+  },
+  "cursor": {
+    "file": "assets/cursor-bomb.png",
+    "hotspotX": 8,
+    "hotspotY": 7
+  },
+  "snd": {
+    "256": "assets/snd/256.wav",
+    "266": "assets/snd/266.wav",
+    "300": "assets/snd/300.wav",
+    "400": "assets/snd/400.wav",
+    "500": "assets/snd/500.wav",
+    "501": "assets/snd/501.wav",
+    "502": "assets/snd/502.wav",
+    "503": "assets/snd/503.wav",
+    "504": "assets/snd/504.wav",
+    "505": "assets/snd/505.wav"
+  },
+  "sounds": {
+    "move": 300,
+    "undo": 256,
+    "win": 400,
+    "alert": 266,
+    "explosions": [
+      500,
+      501,
+      502,
+      503,
+      504,
+      505
+    ]
+  },
+  "menus": {
+    "file": [
+      {
+        "title": "New Game",
+        "key": "N"
+      },
+      {
+        "title": "Quit",
+        "key": "Q"
+      }
+    ],
+    "edit": [
+      {
+        "title": "Undo",
+        "key": "Z"
+      }
+    ],
+    "options": [
+      {
+        "title": "Sound",
+        "key": "H",
+        "checked": true
+      },
+      {
+        "title": "Human Plays First",
+        "key": "",
+        "checked": true
+      },
+      {
+        "title": "Color",
+        "key": "K",
+        "checked": false
+      },
+      {
+        "title": "Suggest Move",
+        "key": "M"
+      }
+    ],
+    "level": [
+      "Not Too Good",
+      "Not Too Bad",
+      "Butt Kicker"
+    ]
+  },
+  "dialogs": {
+    "about": {
+      "title": "About",
+      "text": [
+        "Critical Mass",
+        "by Steve Budrys",
+        "©1992 Blind Squirrel Software",
+        "",
+        "GEnie: S.BUDRYS",
+        "CompuServe: 73777,611"
+      ]
+    },
+    "abort": {
+      "text": "Abort the current game?",
+      "cancel": "Cancel",
+      "ok": "OK"
+    }
+  }
+}

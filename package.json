@@ -1,0 +1,37 @@
+{
+  "name": "critical-mass-web-port",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Browser port of Critical Mass 1.0 (1992, Steve Budrys / Blind Squirrel Software)",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.{ts,css,json}\"",
+    "test": "node --test tests/engine.test.ts",
+    "test:e2e": "npm run build && node tests/e2e.mjs",
+    "assets": "python3 tools/extract_assets.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "playwright": "^1.57.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.54.0",
+    "vite": "npm:rolldown-vite@7.2.5",
+    "vite-plugin-pwa": "^1.2.0"
+  },
+  "overrides": {
+    "vite": "npm:rolldown-vite@7.2.5"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
