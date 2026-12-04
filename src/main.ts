@@ -94,6 +94,12 @@ async function boot(): Promise<void> {
   let panelTimer = 0;
   let sidePanelHovered = false;
   const sidePanelWrapper = document.getElementById('sidePanelWrapper');
+  const mobileUndo = document.getElementById(
+    'mobileUndo'
+  ) as HTMLButtonElement | null;
+  const mobileMenu = document.getElementById(
+    'mobileMenu'
+  ) as HTMLButtonElement | null;
 
   const syncMenuReservation = () => {
     if (!sidePanelWrapper) return;
@@ -132,6 +138,16 @@ async function boot(): Promise<void> {
         }
       }, 300);
     }
+  };
+
+  const closeMobileMenu = () => {
+    document.body.classList.remove('mobile-controls-expanded');
+  };
+
+  const syncMobileControls = () => {
+    if (!mobileUndo) return;
+    mobileUndo.disabled =
+      thinking || pulse !== null || (ui?.isModalOpen() ?? false);
   };
 
   const setLoadProgress = (fraction: number, label: string) => {
@@ -188,6 +204,7 @@ async function boot(): Promise<void> {
 
   const updateUI = () => {
     ui?.update(uiState());
+    syncMobileControls();
   };
 
   const render = () => {
@@ -547,6 +564,7 @@ async function boot(): Promise<void> {
     explosionStepTicks = 0;
     const { opening } = newGame(game);
     setMenuCollapsed(true);
+    closeMobileMenu();
     updateLegalFlags(game.board, game.turn);
     clearSave();
     updateUI();
@@ -585,9 +603,13 @@ async function boot(): Promise<void> {
 
   const actions: UIActions = {
     newGame: () => {
+      closeMobileMenu();
       void startNewGame(true);
     },
-    undo: doUndo,
+    undo: () => {
+      closeMobileMenu();
+      doUndo();
+    },
     suggest: doSuggest,
     toggleSound,
     toggleColor,
@@ -602,6 +624,27 @@ async function boot(): Promise<void> {
     },
     about: () => ui?.showAbout(),
   };
+
+  mobileUndo?.addEventListener('click', () => {
+    closeMobileMenu();
+    doUndo();
+  });
+  mobileMenu?.addEventListener('click', () => {
+    document.body.classList.toggle('mobile-controls-expanded');
+  });
+  document.addEventListener(
+    'touchstart',
+    (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (
+        event.target.closest('.side-panel') ||
+        event.target.closest('#mobileMenu')
+      )
+        return;
+      closeMobileMenu();
+    },
+    { capture: true }
+  );
 
   ui = initUI(manifest, actions);
   setMenuCollapsed(game.running);
@@ -624,7 +667,7 @@ async function boot(): Promise<void> {
     sidePanelHovered = false;
     setMenuPeek(false);
   });
-  ui.update(uiState());
+  updateUI();
 
   // Sound buffers are decoded in the background; the first gesture resumes the
   // AudioContext. A failure is non-fatal.

@@ -541,6 +541,49 @@ const main = async () => {
     await context.close();
   });
 
+  await test('mobile bezel exposes undo and opens the menu', async () => {
+    const { context, page, logs } = await makePage({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    await boot(page);
+    assert.equal(await page.isVisible('.mobile-controls'), true);
+    assert.equal(await page.isVisible('#mobileUndo'), true);
+    assert.equal(await page.isVisible('#mobileMenu'), true);
+
+    const menuBox = await page.locator('#mobileMenu').boundingBox();
+    const undoBox = await page.locator('#mobileUndo').boundingBox();
+    assert.ok(menuBox && undoBox);
+    assert.ok(menuBox.x < undoBox.x, 'Menu is left of Undo');
+
+    await page.click('#mobileMenu');
+    assert.equal(
+      await page.evaluate(() =>
+        document.body.classList.contains('mobile-controls-expanded')
+      ),
+      true
+    );
+    assert.equal(
+      await page.evaluate(
+        () => document.querySelector('.side-panel').getBoundingClientRect().width
+      ),
+      180,
+      'mobile menu keeps the desktop width'
+    );
+
+    await page.touchscreen.tap(10, 10);
+    await page.waitForTimeout(400);
+    assert.equal(
+      await page.evaluate(() =>
+        document.body.classList.contains('mobile-controls-expanded')
+      ),
+      false
+    );
+    assert.deepEqual(errorsOf(logs), []);
+    await context.close();
+  });
+
   await browser.close();
   globalThis.__server.close();
 
