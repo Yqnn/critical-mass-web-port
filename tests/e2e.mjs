@@ -552,6 +552,27 @@ const main = async () => {
     assert.equal(await page.isVisible('#mobileUndo'), true);
     assert.equal(await page.isVisible('#mobileMenu'), true);
 
+    const mobileLook = await page.evaluate(() => {
+      const bodyStyle = getComputedStyle(document.body);
+      const wrapper = document.querySelector('.game-wrapper');
+      const wrapStyle = getComputedStyle(wrapper);
+      const containerBox = document
+        .querySelector('.main-container')
+        .getBoundingClientRect();
+      const wrapBox = wrapper.getBoundingClientRect();
+      return {
+        background: bodyStyle.backgroundColor,
+        border: `${wrapStyle.borderTopWidth} ${wrapStyle.borderTopStyle} ${wrapStyle.borderTopColor}`,
+        centerGap: Math.abs(
+          (wrapBox.top + wrapBox.bottom) / 2 -
+            (containerBox.top + containerBox.bottom) / 2
+        ),
+      };
+    });
+    assert.equal(mobileLook.background, 'rgb(255, 255, 255)');
+    assert.equal(mobileLook.border, '2px solid rgb(0, 0, 0)');
+    assert.ok(mobileLook.centerGap < 1, 'board is vertically centred');
+
     const menuBox = await page.locator('#mobileMenu').boundingBox();
     const undoBox = await page.locator('#mobileUndo').boundingBox();
     assert.ok(menuBox && undoBox);
