@@ -511,6 +511,10 @@ body.menu-hidden .game-wrapper {
 }
 
 @media (max-width: 768px) {
+  body {
+    background: #ffffff;
+  }
+
   .main-container,
   body.menu-hidden .main-container {
     position: fixed;
@@ -519,7 +523,7 @@ body.menu-hidden .game-wrapper {
     left: 0;
     right: 0;
     height: calc(100dvh - var(--mobile-bezel-height));
-    align-items: flex-start;
+    align-items: center;
     margin-right: 0;
     max-width: 100vw;
   }
@@ -531,6 +535,8 @@ body.menu-hidden .game-wrapper {
       calc((100dvh - var(--mobile-bezel-height)) * var(--aspect))
     );
     margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #000000;
   }
 
   #gameCanvas {
